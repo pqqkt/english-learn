@@ -1,60 +1,60 @@
 "use strict";
 
-// Each row supplies ten flashcards in English | part of speech | Chinese order.
+// Editorial CET-6 practice selection; neither an official list nor a frequency ranking.
 const WORD_PACKS = [
-  ["城市与环境", `
-    canopy|n.|树冠层; shade|n.|阴凉处; urban|adj.|城市的; suburb|n.|郊区; street|n.|街道; square|n.|广场; district|n.|地区；行政区; avenue|n.|大街; pavement|n.|人行道（英式）; crossing|n.|过街处;
-    traffic|n.|交通；车流; commute|v.|通勤; pedestrian|n.|行人; cyclist|n.|骑自行车的人; route|n.|路线; landmark|n.|地标; landscape|n.|景观; rooftop|n.|屋顶; courtyard|n.|庭院; fountain|n.|喷泉;
-    climate|n.|气候; heatwave|n.|热浪; temperature|n.|温度; breeze|n.|微风; humidity|n.|湿度; rainfall|n.|降雨量; shelter|n.|遮蔽处；庇护所; surface|n.|表面; absorb|v.|吸收; reflect|v.|反射;
-    shade tree|n.|遮阴树; reduce|v.|减少; improve|v.|改善; maintain|v.|维护；维持; plant|v.|栽种; protect|v.|保护; expand|v.|扩大; compare|v.|比较; measure|v.|测量; monitor|v.|监测;
-    habitat|n.|栖息地; species|n.|物种; wetland|n.|湿地; biodiversity|n.|生物多样性; pollution|n.|污染; emission|n.|排放物；排放; sustainable|adj.|可持续的; resident|n.|居民; neighborhood|n.|街区；邻里; community|n.|社区;
+  ["学术阅读 · 论证与证据", `
+    assess|v.|评估; analyze|v.|分析; assumption|n.|假设; attribute|v.|把……归因于; coherent|adj.|条理清晰的; comprehensive|adj.|全面的; consistent|adj.|一致的；始终如一的; demonstrate|v.|证明；展示; empirical|adj.|以实证为依据的; evidence|n.|证据;
+    evaluation|n.|评估；评价; explicit|adj.|明确的; hypothesis|n.|假说; implication|n.|隐含意义；可能的后果; infer|v.|推断; interpretation|n.|解释；解读; justify|v.|证明……有道理; objective|adj.|客观的; premise|n.|前提; preliminary|adj.|初步的;
+    relevant|adj.|相关的; reliable|adj.|可靠的; representative|adj.|有代表性的; rigorous|adj.|严谨的; sequence|n.|顺序；序列; whereas|conj.|然而；相比之下; valid|adj.|有效的；站得住脚的; verify|v.|核实; bias|n.|偏见；偏差; criterion|n.|标准（复数 criteria）;
+    distinguish|v.|区分; elaborate|v.|详尽阐述; emphasize|v.|强调; exclude|v.|排除; identify|v.|识别；确定; indicate|v.|表明; integrate|v.|整合; investigate|v.|调查；探究; modify|v.|修改；调整; propose|v.|提出；建议;
+    acknowledge|v.|承认；确认; ambiguous|adj.|含义不明确的; apparent|adj.|明显的；表面上的; contradict|v.|与……矛盾; dispute|v.|对……提出质疑; rational|adj.|理性的; specify|v.|具体说明; statistical|adj.|统计的; substantial|adj.|大量的；实质性的; trace|v.|追踪；追溯;
   `],
-  ["天空与太空", `
-    eclipse|n.|日食；月食; orbit|n.|轨道; planet|n.|行星; satellite|n.|卫星; telescope|n.|望远镜; galaxy|n.|星系; universe|n.|宇宙; star|n.|恒星; moon|n.|月球；卫星; sunlight|n.|阳光;
-    shadow|n.|影子；阴影; horizon|n.|地平线; atmosphere|n.|大气层; gravity|n.|重力；引力; rotation|n.|自转；旋转; axis|n.|轴; hemisphere|n.|半球; asteroid|n.|小行星; comet|n.|彗星; crater|n.|陨石坑;
-    probe|n.|探测器; spacecraft|n.|航天器; astronaut|n.|宇航员; rocket|n.|火箭; mission|n.|任务; launch|v.|发射; observe|v.|观测; detect|v.|探测到; capture|v.|捕捉；拍摄; image|n.|图像;
-    visible|adj.|可见的; distant|adj.|遥远的; partial|adj.|部分的; total|adj.|完全的；全部的; align|v.|排成一线；对齐; block|v.|挡住; pass|v.|经过; approach|v.|接近; vanish|v.|消失; emerge|v.|出现;
-    phase|n.|阶段；月相; cycle|n.|周期; predict|v.|预测; evidence|n.|证据; discovery|n.|发现; mystery|n.|谜团; diameter|n.|直径; scale|n.|尺度；比例; angle|n.|角度; position|n.|位置;
+  ["科技创新 · 工具与变化", `
+    anticipate|v.|预料；预期; accelerate|v.|加快; adjacent|adj.|相邻的; advanced|adj.|先进的；高级的; automate|v.|使自动化; capacity|n.|容量；能力; compatible|adj.|兼容的; component|n.|组成部分；部件; configuration|n.|配置；结构; conventional|adj.|传统的；惯常的;
+    conversion|n.|转换; database|n.|数据库; detect|v.|探测到；发现; dimension|n.|维度；尺寸; efficiency|n.|效率; eliminate|v.|消除；淘汰; enhance|v.|增强；提高; equivalent|adj.|等同的; expertise|n.|专业知识; facilitate|v.|促进；使便利;
+    feasible|adj.|可行的; flexible|adj.|灵活的; formulate|v.|制定；清楚地表达; implement|v.|实施; innovation|n.|创新; instruction|n.|指令；说明; interface|n.|接口；界面; launch|v.|推出；发射; mechanism|n.|机制；机械装置; mode|n.|模式；方式;
+    monitor|v.|监测; obstacle|n.|障碍; occurrence|n.|发生；发生的事; operate|v.|运行；操作; optimize|v.|优化; parameter|n.|参数; patent|n.|专利; precision|n.|精确性; procedure|n.|程序；步骤; process|n.|过程；流程;
+    prototype|n.|原型; replicate|v.|复制；复现; restrict|v.|限制; refine|v.|改进；提炼; substitute|n.|替代品; transform|v.|使转变; transmission|n.|传播；传输; transparent|adj.|透明的；公开的; undertake|v.|承担；着手做; utility|n.|实用性；公用事业;
   `],
-  ["厨房与食物科学", `
-    ingredient|n.|配料; recipe|n.|食谱; dough|n.|面团; flour|n.|面粉; yeast|n.|酵母; starter|n.|发酵引子; sourdough|n.|酸面包；酸面团; crust|n.|面包外皮; crumb|n.|面包内瓤；碎屑; loaf|n.|一条面包;
-    fermentation|n.|发酵; bacteria|n.|细菌; microbe|n.|微生物; moisture|n.|水分; texture|n.|质地；口感; flavor|n.|风味; aroma|n.|香气; mixture|n.|混合物; leaven|v.|使面团发起; batch|n.|一批；一炉;
-    knead|v.|揉面; stir|v.|搅拌; blend|v.|混合; pour|v.|倒入; whisk|v.|快速搅打; slice|v.|切片; sprinkle|v.|撒; bake|v.|烘烤; roast|v.|烤制; simmer|v.|用小火慢煮;
-    boil|v.|煮沸; steam|v.|蒸; preserve|v.|保存；保鲜; chill|v.|冷却；冷藏; dissolve|v.|溶解; dilute|v.|稀释; thicken|v.|使变稠; sour|adj.|酸的; crisp|adj.|酥脆的; tender|adj.|软嫩的;
-    sticky|adj.|黏的; soft|adj.|柔软的; fresh|adj.|新鲜的; ripe|adj.|成熟的; portion|n.|一份; staple|n.|主食; grain|n.|谷物；谷粒; liquid|n.|液体; container|n.|容器; homemade|adj.|家里做的;
+  ["经济职场 · 资源与决策", `
+    abundance|n.|大量；充足; accountant|n.|会计师; accumulate|v.|积累; acquire|v.|获得；学到; allocate|v.|分配; allowance|n.|津贴；限额; asset|n.|资产；有价值的事物; attain|v.|达到；取得; boost|v.|促进；推动; commerce|n.|商业；贸易;
+    commission|n.|佣金；委员会; compensate|v.|补偿；弥补; competitive|adj.|有竞争力的; considerable|adj.|相当多的；相当大的; consume|v.|消耗；消费; contract|n.|合同; corporation|n.|公司；企业法人; currency|n.|货币; deadline|n.|截止日期; deficit|n.|赤字；不足;
+    demand|n.|需求；要求; deposit|n.|存款；押金; distribute|v.|分发；分配; earnings|n.|收入；收益; enterprise|n.|企业；创业精神; expenditure|n.|支出；花费; export|v.|出口; fluctuation|n.|波动; incentive|n.|激励；刺激因素; inflation|n.|通货膨胀;
+    investment|n.|投资; labor|n.|劳动；劳动力; liability|n.|法律责任；负债; margin|n.|差额；利润率; negotiate|v.|谈判; occupation|n.|职业；占领; obtain|v.|获得; output|n.|产量；输出; personnel|n.|全体员工; postpone|v.|推迟;
+    premium|n.|保险费；溢价; productivity|n.|生产率; purchase|v.|购买; recruit|v.|招聘；招募; revenue|n.|收入；收益; sector|n.|部门；行业; sponsor|v.|赞助; strategy|n.|策略；战略; transaction|n.|交易; welfare|n.|福利；福祉;
   `],
-  ["动物与工具", `
-    bee|n.|蜜蜂; bumblebee|n.|大黄蜂; cockatoo|n.|凤头鹦鹉; crow|n.|乌鸦; parrot|n.|鹦鹉; insect|n.|昆虫; feather|n.|羽毛; beak|n.|鸟喙; claw|n.|爪子; wing|n.|翅膀;
-    tool|n.|工具; stick|n.|棍；枝条; ball|n.|球; box|n.|盒子; nut|n.|坚果; seed|n.|种子; reward|n.|奖励; puzzle|n.|谜题; barrier|n.|障碍物; opening|n.|开口;
-    grip|v.|紧握; grasp|v.|抓住；理解; lift|v.|抬起; carry|v.|携带; roll|v.|滚动; push|v.|推; pull|v.|拉; reach|v.|够到; poke|v.|戳；捅; insert|v.|插入;
-    remove|v.|移除; choose|v.|选择; solve|v.|解决; attempt|v.|尝试; copy|v.|模仿；复制; repeat|v.|重复; adapt|v.|适应；调整; train|v.|训练; explore|v.|探索; combine|v.|组合;
-    clever|adj.|聪明的; flexible|adj.|灵活的; curious|adj.|好奇的; complex|adj.|复杂的; behavior|n.|行为; experiment|n.|实验; trial|n.|试验；尝试; sequence|n.|顺序；序列; task|n.|任务; success|n.|成功;
+  ["环境生态 · 保护与治理", `
+    absorb|v.|吸收; adaptation|n.|适应；改编; adverse|adj.|不利的; agricultural|adj.|农业的; atmosphere|n.|大气；氛围; biodiversity|n.|生物多样性; catastrophe|n.|灾难; climate|n.|气候; conservation|n.|保护；保存; contaminate|v.|污染;
+    cultivation|n.|耕作；培养; deteriorate|v.|恶化; devastate|v.|严重破坏; discharge|v.|排放；排出; disposal|n.|处置；处理; domestic|adj.|国内的；家庭的; drought|n.|干旱; ecology|n.|生态学; ecosystem|n.|生态系统; emission|n.|排放；排放物;
+    endangered|adj.|濒危的; erosion|n.|侵蚀；腐蚀; exhaust|v.|使耗尽；使精疲力竭; extinction|n.|灭绝; farming|n.|农业；耕作; fossil|n.|化石; fragile|adj.|脆弱的；易碎的; habitat|n.|栖息地; hazardous|adj.|危险的; humidity|n.|湿度;
+    irrigation|n.|灌溉; landscape|n.|地貌；景观; marine|adj.|海洋的; migrate|v.|迁移；迁徙; mineral|n.|矿物；矿物质; nutrient|n.|营养物；养分; organic|adj.|有机的; pollutant|n.|污染物; preservation|n.|保护；保存; recycle|v.|回收利用;
+    renewable|adj.|可再生的; regulate|v.|监管；调节; restoration|n.|修复；恢复; rural|adj.|农村的; scarcity|n.|稀缺; sustainable|adj.|可持续的; toxic|adj.|有毒的; vegetation|n.|植被; vulnerable|adj.|易受伤害的；脆弱的; yield|v.|产出；让步;
   `],
-  ["海洋与珊瑚", `
-    ocean|n.|海洋; coast|n.|海岸; shore|n.|岸边; reef|n.|礁; coral|n.|珊瑚; algae|n.|藻类; oyster|n.|牡蛎; shell|n.|壳; larva|n.|幼体；幼虫; tide|n.|潮汐;
-    wave|n.|波浪; current|n.|洋流；水流; shallow|adj.|浅的; depth|n.|深度; seabed|n.|海床; marine|adj.|海洋的; underwater|adj.|水下的; waterproof|adj.|防水的; acoustic|adj.|声音的；声学的; vibration|n.|振动;
-    frequency|n.|频率; signal|n.|信号; noise|n.|噪声; recording|n.|录音; speaker|n.|扬声器; attract|v.|吸引; settle|v.|定居；附着; attach|v.|附着；连接; float|v.|漂浮; sink|v.|下沉;
-    bleach|v.|使变白；白化; expel|v.|排出; stress|n.|压力；胁迫; tissue|n.|组织; healthy|adj.|健康的; damaged|adj.|受损的; recover|v.|恢复; restore|v.|修复; conserve|v.|保护；保存; survive|v.|存活;
-    die off|phr. v.|相继死亡; ecosystem|n.|生态系统; organism|n.|生物体; symbiosis|n.|共生关系; colony|n.|群落；群体; nursery|n.|育幼场；苗圃; threaten|v.|威胁; decline|n.|下降；衰退; project|n.|项目; research|n.|研究;
+  ["社会文化 · 公共生活", `
+    accessible|adj.|可使用的；可理解的; accommodate|v.|容纳；为……提供住宿; advocate|v.|倡导; alienate|v.|使疏远; appreciate|v.|欣赏；感激; assimilate|v.|吸收；融入; authority|n.|权力；当局; civic|adj.|市民的；公民的; civilization|n.|文明; collective|adj.|集体的;
+    community|n.|社区；群体; complementary|adj.|互补的; comply|v.|遵从; compromise|n.|妥协；折中; conform|v.|遵守；与……相符; consensus|n.|共识; consequence|n.|结果；后果; contemporary|adj.|当代的; counterpart|n.|对应的人或事物; custom|n.|习俗;
+    demographic|adj.|人口统计的; diverse|adj.|多样的; discrimination|n.|歧视；区别对待; eligible|adj.|有资格的; equality|n.|平等; establish|v.|建立；证实; ethical|adj.|道德的；合乎伦理的; exclusion|n.|排斥；排除; heritage|n.|遗产；传统; hierarchy|n.|等级制度;
+    immigrant|n.|移民; indigenous|adj.|本土的；原住民的; inequality|n.|不平等; institution|n.|机构；制度; legislation|n.|立法；法律; minority|n.|少数群体；少数; mutual|adj.|相互的；共同的; norm|n.|规范；常态; perspective|n.|视角；观念; prejudice|n.|偏见;
+    privilege|n.|特权; prominent|adj.|显著的；杰出的; recognition|n.|承认；认可；识别; regulation|n.|规则；监管; represent|v.|代表；表征; solidarity|n.|团结；声援; stereotype|n.|刻板印象; tradition|n.|传统; urbanization|n.|城市化; voluntary|adj.|自愿的;
   `],
-  ["动物与迁徙", `
-    migrate|v.|迁徙; migration|n.|迁徙; monarch|n.|帝王蝶；君主; butterfly|n.|蝴蝶; swift|n.|雨燕; tern|n.|燕鸥; flock|n.|一群鸟; nest|n.|巢; breed|v.|繁殖; hatch|v.|孵化;
-    tracking|n.|追踪; tracker|n.|追踪器; miniature|adj.|微型的; device|n.|装置; data|n.|数据; chart|n.|图表；海图; location|n.|地点；位置; distance|n.|距离; journey|n.|旅程; destination|n.|目的地;
-    direction|n.|方向; navigate|v.|导航；辨别路线; orient|v.|确定方向; guide|v.|引导; depart|v.|出发; arrive|v.|到达; return|v.|返回; land|v.|降落; stopover|n.|中途停留; crossing point|n.|通行点；穿越点;
-    tailwind|n.|顺风; headwind|n.|逆风; altitude|n.|海拔；高度; fly|v.|飞行; soar|v.|翱翔; glide|v.|滑翔; pace|n.|速度；步调; endurance|n.|耐力; survive the winter|phr.|熬过冬天; season|n.|季节;
-    inland|adv.|向内陆；在内陆; northward|adv.|向北; southward|adv.|向南; continent|n.|大陆；大洲; border|n.|边界; across|prep.|穿过；横过; remarkable|adj.|非凡的；显著的; record|n.|纪录；记录; pattern|n.|模式；规律; population|n.|种群；人口;
+  ["教育心理 · 学习与认知", `
+    aptitude|n.|天资；能力倾向; attentive|adj.|专注的；留心的; anxiety|n.|焦虑; articulate|v.|清楚表达; awareness|n.|意识；认识; cognitive|adj.|认知的; collaborate|v.|合作；协作; competence|n.|能力；胜任; comprehend|v.|理解; concentration|n.|专注；集中;
+    contemplate|v.|仔细思考; creativity|n.|创造力; critique|n.|评论；评析; curiosity|n.|好奇心; curriculum|n.|课程体系; dedicate|v.|把……奉献给；致力于; deficiency|n.|不足；缺乏; diminish|v.|减少；削弱; discipline|n.|学科；纪律; distract|v.|分散注意力;
+    encounter|v.|遇到；遭遇; engage|v.|参与；吸引; enrich|v.|丰富; exert|v.|施加；运用; familiarity|n.|熟悉；通晓; feedback|n.|反馈; fundamental|adj.|基础的；根本的; hesitation|n.|犹豫; ignorance|n.|无知；不了解; initiative|n.|主动性；倡议;
+    insight|n.|深刻理解；洞察; intellectual|adj.|智力的；理性的; internalize|v.|内化; intuition|n.|直觉; literacy|n.|读写能力；素养; maturity|n.|成熟; memorization|n.|记忆；背诵; mindset|n.|思维方式; motivation|n.|动机；动力; nurture|v.|培养；养育;
+    perceive|v.|察觉；认为; preference|n.|偏好; proficiency|n.|熟练程度; reflect|v.|反思；反映; reinforce|v.|强化；加强; retain|v.|保留；记住; scholarship|n.|奖学金；学术研究; simulate|v.|模拟; strive|v.|努力；奋斗; tolerance|n.|容忍；耐受性;
   `],
-  ["维修与共享", `
-    repair|v.|修理; mend|v.|修补; replace|v.|替换; fix|v.|修好；解决; reuse|v.|再利用; recycle|v.|回收利用; borrow|v.|借入; lend|v.|借出; rent|v.|租用；出租; share|v.|分享；共用;
-    donate|v.|捐赠; exchange|v.|交换; volunteer|n.|志愿者; owner|n.|所有者; member|n.|成员; contact|v.|联系; register|v.|登记；注册; reserve|v.|预订；保留; collect|v.|领取；收集; deliver|v.|交付;
-    workshop|n.|工坊；工作坊; appliance|n.|家用电器; handle|n.|把手; button|n.|按钮；纽扣; cable|n.|电缆; plug|n.|插头; battery|n.|电池; switch|n.|开关; screw|n.|螺丝; screwdriver|n.|螺丝刀;
-    drill|n.|钻机；钻头; hammer|n.|锤子; needle|n.|针; thread|n.|线；线索; glue|n.|胶水; tape|n.|胶带; scissors|n.|剪刀; carpet|n.|地毯; cleaner|n.|清洁工具；清洁剂; equipment|n.|设备;
-    broken|adj.|坏了的; spare|adj.|备用的；多余的; available|adj.|可获得的；有空的; affordable|adj.|负担得起的; durable|adj.|耐用的; waste|n.|废物；浪费; expense|n.|开支；费用; fee|n.|费用; budget|n.|预算; consumption|n.|消费；消耗;
+  ["健康生活 · 风险与应对", `
+    acute|adj.|急性的；严重的; addiction|n.|成瘾; adolescent|n.|青少年; alleviate|v.|减轻；缓解; appetite|n.|食欲；欲望; beneficial|adj.|有益的; chronic|adj.|慢性的；长期的; circulation|n.|循环；流通; clinical|adj.|临床的; cognition|n.|认知;
+    condition|n.|状况；疾病; constrain|v.|限制；约束; susceptible|adj.|易受影响的；易感染的; contagious|adj.|传染性的；有感染力的; cope|v.|应付；应对; diagnose|v.|诊断; digestive|adj.|消化的; disorder|n.|紊乱；疾病; duration|n.|持续时间; fatigue|n.|疲劳;
+    exposure|n.|接触；暴露; hygiene|n.|卫生; immune|adj.|免疫的；不受影响的; impairment|n.|损伤；功能障碍; incidence|n.|发生率; inevitable|adj.|不可避免的; inhibit|v.|抑制；阻止; intentional|adj.|有意的；故意的; intense|adj.|强烈的；紧张的; intervention|n.|干预;
+    maintain|v.|维持；保养; moderate|adj.|适度的；中等的; mortality|n.|死亡率; neglect|v.|忽视；疏于照料; obesity|n.|肥胖症; outpatient|n.|门诊病人; persistent|adj.|持续的；坚持不懈的; precaution|n.|预防措施; prescribe|v.|开处方；规定; prevention|n.|预防;
+    rehabilitation|n.|康复; remedy|n.|补救办法；疗法; resilience|n.|恢复力；韧性; sedentary|adj.|久坐的; severe|adj.|严重的；严厉的; symptom|n.|症状; therapy|n.|疗法；治疗; undergo|v.|经历；遭受; vaccine|n.|疫苗; vitality|n.|活力；生命力;
   `],
 ].map(([theme, text]) => ({
   theme,
   cards: text.trim().split(";").map((entry) => entry.trim()).filter(Boolean).map((entry) => {
-    const [word, type, meaning] = entry.split("|");
+    const [word, type, meaning] = entry.split("|").map((value) => value.trim());
     return { word, type, meaning };
   }),
 }));
