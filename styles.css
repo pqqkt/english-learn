@@ -209,15 +209,16 @@ body:has(.dialog[open]) { overflow: hidden; }
 .dialog-header h2 { font-size: 21px; overflow-wrap: anywhere; }
 .dialog-header form { flex: none; }
 .dialog-kicker { color: var(--muted); font-size: 12px; margin-bottom: 5px; }
-.passages { padding: 0 18px; }
+.reading-dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
+.reading-dialog > .dialog-header, .reading-dialog > .dialog-footer { flex: none; }
+.passages { min-height: 0; padding: 0 18px; overflow-y: auto; overscroll-behavior: contain; }
 .passage { padding: 15px 0; }
 .passage + .passage { border-top: 1px solid var(--line); }
 .passage h3 { color: var(--muted); font-size: 13px; }
-.passage-english { margin-top: 7px; font: 18px/1.8 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
-.reading-word { display: inline; padding: 0; border: 0; border-radius: 3px; font: inherit; color: var(--ink); background: transparent; text-decoration: underline dotted #8394b1; text-underline-offset: 3px; }
-.reading-word:hover, .reading-word[aria-pressed="true"] { color: var(--blue-dark); background: var(--blue-light); text-decoration-color: var(--blue-dark); }
-.passage-gloss { min-height: 32px; margin-top: 7px; padding: 5px 8px; color: var(--blue-dark); border-left: 2px solid #8da0f2; background: var(--blue-light); font-size: 14px; line-height: 1.45; }
-.passage-gloss:empty { visibility: hidden; }
+.passage-english { margin-top: 7px; font: 18px/1.9 Georgia, "Times New Roman", serif; word-spacing: 0.09em; overflow-wrap: anywhere; }
+.reading-word { display: inline; padding: 0; border: 0; border-radius: 3px; font: inherit; color: inherit; background: transparent; text-decoration: none; }
+.reading-word:hover, .reading-word[aria-pressed="true"] { color: var(--blue-dark); background: var(--blue-light); }
+.passage-gloss:not(:empty) { margin-bottom: 6px; padding: 5px 8px; color: var(--blue-dark); border-left: 2px solid #8da0f2; background: var(--blue-light); font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
 .paragraph-translation { margin-top: 5px; font-size: 14px; }
 .paragraph-translation summary { width: fit-content; padding: 3px 0; color: var(--blue-dark); font-weight: 650; }
 .paragraph-translation p { margin-top: 5px; color: var(--ink); font-size: 14px; line-height: 1.75; }

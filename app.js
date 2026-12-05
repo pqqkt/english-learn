@@ -15,7 +15,6 @@ let viewedDay = today;
 let wordIndex = 0;
 let revealed = false;
 let activeCards = [];
-let activeArticles = [];
 let progressKey = STORAGE_KEY;
 let progress = loadProgress(progressKey);
 let cloud = null;
@@ -64,11 +63,10 @@ function countsFor(day) {
   const { words, articles } = dayProgress(day);
   const deckIndex = packIndex(day);
   const cards = WORD_PACKS[deckIndex].cards;
-  const readings = READING_PACKS[deckIndex].articles;
   return {
     known: cards.filter(({ word }) => words[word] === "known").length,
-    read: readings.filter(({ url }) => articles[url] === true).length,
-    total: cards.length + readings.length,
+    read: READING_ARTICLES.filter(({ url }) => articles[url] === true).length,
+    total: cards.length + READING_ARTICLES.length,
     started: Object.keys(words).length > 0 || Object.values(articles).includes(true),
   };
 }
@@ -95,7 +93,7 @@ function renderDays() {
 function renderProgress() {
   const { known, read, total } = countsFor(viewedDay);
   byId("word-count").textContent = `${known} / ${activeCards.length} 已记住`;
-  byId("reading-count").textContent = `${read} / ${activeArticles.length} 已读`;
+  byId("reading-count").textContent = `${read} / ${READING_ARTICLES.length} 已读`;
   byId("daily-meter").max = total;
   byId("daily-meter").value = known + read;
   byId("progress-percent").textContent = `${Math.round((known + read) * 100 / total)}%`;
@@ -205,7 +203,7 @@ function updateReadingButton(button, completed) {
   button.querySelector("span").textContent = completed ? "已读" : "标为已读";
 }
 
-function createPassage([text, translation], index) {
+function createPassage([text, translation], index, selectWord) {
   const section = document.createElement("section");
   section.className = "passage";
   const heading = document.createElement("h3");
@@ -213,10 +211,6 @@ function createPassage([text, translation], index) {
   const paragraph = document.createElement("p");
   paragraph.className = "passage-english";
   paragraph.lang = "en";
-  const gloss = document.createElement("p");
-  gloss.className = "passage-gloss";
-  gloss.setAttribute("role", "status");
-  let selected = null;
   for (const token of passageTokens(text)) {
     if (!token.word || !token.meaning) {
       paragraph.append(token.word ?? token.text);
@@ -227,15 +221,7 @@ function createPassage([text, translation], index) {
     button.className = "reading-word";
     button.textContent = token.word;
     button.setAttribute("aria-pressed", "false");
-    button.addEventListener("click", () => {
-      selected?.setAttribute("aria-pressed", "false");
-      selected = button;
-      button.setAttribute("aria-pressed", "true");
-      const word = document.createElement("strong");
-      word.lang = "en";
-      word.textContent = token.word;
-      gloss.replaceChildren(word, `：${token.meaning}`);
-    });
+    button.addEventListener("click", () => selectWord(button, token));
     paragraph.append(button);
   }
   const details = document.createElement("details");
@@ -245,24 +231,40 @@ function createPassage([text, translation], index) {
   const translated = document.createElement("p");
   translated.textContent = translation;
   details.append(summary, translated);
-  section.append(heading, paragraph, gloss, details);
+  details.addEventListener("toggle", () => {
+    if (details.open) details.scrollIntoView({ block: "nearest" });
+  });
+  section.append(heading, paragraph, details);
   return section;
 }
 
-function openPractice(article, passages) {
-  byId("practice-source").textContent = `${article.source} · 原创精读`;
+function openPractice(article) {
+  const gloss = byId("practice-gloss");
+  const scrollArea = byId("practice-passage");
+  let selected = null;
+  const selectWord = (button, token) => {
+    selected?.setAttribute("aria-pressed", "false");
+    selected = button;
+    button.setAttribute("aria-pressed", "true");
+    const word = document.createElement("strong");
+    word.lang = "en";
+    word.textContent = token.word;
+    gloss.replaceChildren(word, `：${token.meaning}`);
+  };
+  gloss.replaceChildren();
+  byId("practice-source").textContent = `六级风格精读 · 参考 ${article.source}`;
   byId("practice-title").textContent = article.title;
   byId("practice-link").href = article.url;
-  byId("practice-passage").replaceChildren(...passages.map(createPassage));
-  const dialog = byId("reading-dialog");
-  dialog.showModal();
-  dialog.scrollTop = 0;
+  scrollArea.replaceChildren(...READING_PRACTICE[article.id].map(
+    (passage, index) => createPassage(passage, index, selectWord),
+  ));
+  byId("reading-dialog").showModal();
+  scrollArea.scrollTop = 0;
 }
 
 function renderArticles() {
   const { articles } = dayProgress();
-  const practice = READING_PRACTICE[packIndex(viewedDay)];
-  const elements = activeArticles.map((article, index) => {
+  const elements = READING_ARTICLES.map((article, index) => {
     const node = byId("article-template").content.firstElementChild.cloneNode(true);
     node.querySelector(".article-number").textContent = String(index + 1).padStart(2, "0");
     node.querySelector(".article-source").textContent = article.source;
@@ -270,7 +272,7 @@ function renderArticles() {
     node.querySelector(".article-summary").textContent = article.summary;
     node.querySelector(".question").textContent = article.question;
     node.querySelector(".article-answer p").textContent = article.answer;
-    node.querySelector(".practice-open").addEventListener("click", () => openPractice(article, practice[index]));
+    node.querySelector(".practice-open").addEventListener("click", () => openPractice(article));
     const link = node.querySelector(".article-link");
     link.href = article.url;
     link.setAttribute("aria-label", `阅读原文：${article.title}（在新标签页打开）`);
@@ -293,16 +295,14 @@ function showDay(day) {
   viewedDay = day;
   const index = packIndex(day);
   const wordPack = WORD_PACKS[index];
-  const readingPack = READING_PACKS[index];
   activeCards = wordPack.cards;
-  activeArticles = readingPack.articles;
   const ordinal = Math.max(1, day - progress.startDay + 1);
   byId("edition").textContent = `DAY ${String(ordinal).padStart(2, "0")}${ordinal > WORD_PACKS.length ? " · 循环复习" : ""}`;
   byId("day-date").dateTime = asDate(day).toISOString().slice(0, 10);
   byId("day-date").textContent = fullDate.format(asDate(day));
   byId("page-title").textContent = day === today ? "今日英语" : "当日英语";
   byId("word-theme").textContent = wordPack.theme;
-  byId("reading-theme").textContent = readingPack.theme;
+  byId("reading-theme").textContent = READING_THEME;
   byId("word-feedback").textContent = "";
 
   const { words } = dayProgress();

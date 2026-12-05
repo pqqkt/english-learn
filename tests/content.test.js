@@ -12,7 +12,7 @@ for (const name of ["words.js", "readings.js", "reading-practice.js"]) {
   vm.runInContext(readFileSync(path, "utf8"), context, { filename: path });
 }
 const { words, readings, practice, tokenize } = vm.runInContext(
-  "({ words: WORD_PACKS, readings: READING_PACKS, practice: READING_PRACTICE, tokenize: passageTokens })",
+  "({ words: WORD_PACKS, readings: READING_ARTICLES, practice: READING_PRACTICE, tokenize: passageTokens })",
   context,
 );
 
@@ -31,29 +31,30 @@ test("seven days have 50 distinct, complete CET-6 cards each", () => {
   }
 });
 
-test("all 21 articles have a unique source link and fully glossed practice passages", () => {
-  assert.equal(readings.length, 7);
-  assert.equal(practice.length, readings.length);
+test("all three readings have a unique source and five fully glossed, translated passages", () => {
+  assert.equal(readings.length, 3);
+  assert.deepEqual(Object.keys(practice).sort(), Array.from(readings, ({ id }) => id).sort());
   const links = new Set();
-  for (const [index, { articles }] of readings.entries()) {
-    assert.equal(articles.length, 3);
-    assert.equal(practice[index].length, articles.length);
-    for (const [position, { title, url }] of articles.entries()) {
-      assert.equal(new URL(url).protocol, "https:");
-      assert.ok(!links.has(url), `Duplicate article: ${url}`);
-      links.add(url);
-      const passages = practice[index][position];
-      assert.equal(passages.length, 2, title);
-      for (const [annotated, chinese] of passages) {
-        assert.match(chinese, /\p{Script=Han}/u, title);
-        const tokens = tokenize(annotated);
-        assert.ok(tokens.filter(({ word }) => word).length > 10, title);
-        const english = tokens.map(({ word, text }) => word ?? text).join("");
-        assert.equal(english, annotated.replace(/\{[^}]+\}/g, ""), title);
-        for (const { word, meaning } of tokens) {
-          if (word) assert.match(meaning ?? "", /\p{Script=Han}/u, `${title}: ${word}`);
-        }
+  for (const { id, title, url, question, answer } of readings) {
+    assert.equal(new URL(url).protocol, "https:");
+    assert.ok(!links.has(url), `Duplicate article: ${url}`);
+    assert.ok(question && answer, title);
+    links.add(url);
+    const passages = practice[id];
+    assert.equal(passages.length, 5, title);
+    let wordCount = 0;
+    for (const [annotated, chinese] of passages) {
+      assert.match(chinese, /\p{Script=Han}/u, title);
+      const tokens = tokenize(annotated);
+      const paragraphWordCount = tokens.filter(({ word }) => word).length;
+      assert.ok(paragraphWordCount >= 45, title);
+      wordCount += paragraphWordCount;
+      const english = tokens.map(({ word, text }) => word ?? text).join("");
+      assert.equal(english, annotated.replace(/\{[^}]+\}/g, ""), title);
+      for (const { word, meaning } of tokens) {
+        if (word) assert.match(meaning ?? "", /\p{Script=Han}/u, `${title}: ${word}`);
       }
     }
+    assert.ok(wordCount >= 300 && wordCount <= 420, `${title}: ${wordCount} words`);
   }
 });

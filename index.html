@@ -51,7 +51,7 @@
       <div class="intro">
         <div class="date-line"><span class="edition" id="edition"></span><time id="day-date"></time></div>
         <h1 id="page-title">今日英语</h1>
-        <p>每天 50 个六级词汇，3 篇外刊精读。</p>
+        <p>每天 50 个六级词汇，另有 3 篇外刊精读。</p>
       </div>
       <div class="daily-progress" aria-label="每日学习进度">
         <div class="progress-heading"><h2>学习进度</h2><span id="progress-percent">0%</span></div>
@@ -157,7 +157,10 @@
       <form method="dialog"><button class="icon-button" autofocus aria-label="关闭精读" title="关闭精读"><svg class="icon"><use href="#i-close"></use></svg></button></form>
     </div>
     <div id="practice-passage" class="passages"></div>
-    <footer class="dialog-footer"><a target="_blank" rel="noopener noreferrer" class="article-link" id="practice-link">阅读外刊原文<svg class="icon"><use href="#i-external"></use></svg></a></footer>
+    <footer class="dialog-footer">
+      <p class="passage-gloss" id="practice-gloss" role="status"></p>
+      <a target="_blank" rel="noopener noreferrer" class="article-link" id="practice-link">阅读外刊原文<svg class="icon"><use href="#i-external"></use></svg></a>
+    </footer>
   </dialog>
 
   <dialog id="account-dialog" class="dialog account-dialog" aria-labelledby="account-title">

@@ -1,120 +1,62 @@
 "use strict";
 
-// Original classroom passages. Braces give context-specific glosses, not fragments of the articles.
+// Braces give context-specific glosses; common function words use the shared list.
 const PASSAGE_FUNCTION_WORDS = new Map(Object.entries({
   a: "一个；一", an: "一个；一", the: "定冠词，指上下文中特定的人或事物",
   and: "和；并且", or: "或者", but: "但是", so: "因此", that: "那个；引出从句",
-  this: "这个", these: "这些", it: "它；有时作形式主语", they: "它们；他们", them: "它们；他们（宾格）", their: "它们的；他们的",
-  its: "它的", we: "我们", you: "你；你们", your: "你的", some: "一些", each: "每个", both: "两者都",
-  is: "是；处于", are: "是；处于（复数）", was: "是；处于（过去时）", were: "是；处于（过去时）", be: "是；成为",
-  can: "可以；能够", may: "可能；可以", could: "可能；能够", will: "将会", must: "必须",
+  this: "这个", these: "这些", those: "那些", it: "它；有时作形式主语", they: "它们；他们", them: "它们；他们（宾格）", their: "它们的；他们的",
+  its: "它的", we: "我们", our: "我们的", us: "我们（宾格）", you: "你；你们", your: "你的", some: "一些", each: "每个", both: "两者都",
+  is: "是；处于", are: "是；处于（复数）", was: "是；处于（过去时）", were: "是；处于（过去时）", be: "是；成为", been: "be 的过去分词",
+  have: "拥有；也作完成时助动词", has: "拥有；也作完成时助动词", had: "拥有（过去式）；也作助动词", do: "做；也作助动词", does: "do 的第三人称单数", did: "do 的过去式",
+  can: "可以；能够", may: "可能；可以", could: "可能；能够", will: "将会", would: "会；将会", must: "必须", should: "应该",
   in: "在……中", on: "在……上；关于", at: "在（某处或某时）", of: "……的", from: "从；来自",
   to: "向；到；也用于不定式", for: "为了；对于", with: "用；带有；和", by: "借助；通过", as: "作为；如同", than: "比",
   after: "在……之后", before: "在……之前", during: "在……期间", when: "当……时", while: "当……时；而", because: "因为",
-  where: "在哪里；……的地方", how: "如何", why: "为什么", what: "什么；……的事物", which: "哪个；引出定语从句",
-  not: "不", into: "进入；变为", out: "向外", only: "仅；只", also: "也",
+  where: "在哪里；……的地方", how: "如何", why: "为什么", what: "什么；……的事物", which: "哪个；引出定语从句", who: "谁；……的人",
+  not: "不", into: "进入；变为", out: "向外", only: "仅；只", also: "也", if: "如果；是否", whether: "是否",
+  about: "关于；大约", between: "在……之间", without: "没有；不借助", more: "更多；更", less: "更少；较不", most: "大多数；最",
+  rather: "相反；宁可（rather than：而不是）", even: "甚至", such: "这样的（such as：例如）", very: "非常",
+  all: "所有", no: "没有；不", one: "一个；一种", another: "另一个", other: "其他的",
 }));
 
-const READING_PRACTICE = [
-  [
-    [
-      ["A city{城市} can stay{保持} warmer{更热} than the countryside{乡村} around{围绕} it. Trees{树木} offer{提供} shade{阴凉}, but their benefits{益处} may reach{延伸到} beyond{超出} the street{街道} where they grow{生长}.", "城市的气温可能比周围的乡村更高。树木提供阴凉，而它们带来的益处可能不只限于树木所在的那条街。"],
-      ["Researchers{研究人员} looked{考察} beyond{超出} the centre{市中心} and compared{比较} cities{城市} with their surroundings{周边环境}. Their findings{研究发现} suggest{表明} that urban{城市的} planning{规划} should{应该} consider{考虑} the wider{更广的} landscape{地貌与景观}.", "研究者把目光投向市中心以外，对比城市及其周边环境。研究结果表明，城市规划应当把更广范围的景观纳入考虑。"],
-    ],
-    [
-      ["On a hot{炎热的} day{一天}, a garden{花园} and a paved{铺了硬质路面的} square{广场} may feel{让人感觉} very{非常} different{不同的}. Plants{植物} provide{提供} shade{阴凉} and release{释放} moisture{水分} into the air{空气}.", "在炎热的一天，花园和铺了硬质地面的广场给人的感受可能截然不同。植物不仅提供阴凉，还会向空气中释放水分。"],
-      ["A study{研究} compared{比较} several{几种} kinds{种类} of urban{城市的} green{绿色的} space{空间}. Botanical{植物学的} gardens{花园} offered{带来} strong{显著的} cooling{降温}, although{尽管} the effect{效果} can vary{不同} from place{地方} to place{地方}.", "一项研究比较了几种城市绿地。植物园的降温效果显著，不过具体效果因地而异。"],
-    ],
-    [
-      ["A beaver{海狸} dam{水坝} can slow{减慢} a stream{溪流} and spread{使扩散} water{水} across{遍及} nearby{附近的} land{土地}. The result{结果} can be a wetland{湿地} with several{多个} distinct{不同的} habitats{栖息地}.", "海狸筑的坝能减缓溪水流速，使水流漫过附近的土地。由此可能形成一片湿地，包含几种不同的栖息地。"],
-      ["Wetlands{湿地} created{形成} in this way{方式} can support{为……提供生存条件} bats{蝙蝠} and pollinating{传粉的} insects{昆虫}. One{一个} animal{动物} can therefore{因此} change{改变} the conditions{生存条件} for many{许多} others{其他动物}.", "以这种方式形成的湿地能为蝙蝠和传粉昆虫提供生存条件。因此，一种动物就能改变许多其他动物的生存环境。"],
-    ],
+const READING_PRACTICE = {
+  navigation: [
+    ["Imagine{想象} arriving{到达} in an unfamiliar{不熟悉的} city{城市} with thirty{三十} minutes{分钟} to find{找到} a particular{特定的} address{地址}. In the past{过去}, a visitor{访客} might{可能} have studied{研究} a paper{纸质的} map{地图}, asked{询问} for directions{路线指引}, and tried{尝试} to remember{记住} a few{几个} significant{重要的} landmarks{地标}. Today{如今}, a smartphone{智能手机} can guide{引导} the same{同一个} person{人} almost{几乎} effortlessly{毫不费力地}. This remarkable{显著的} convenience{便利} raises{引出} an interesting{有趣的} question{问题}: what happens{发生} to our understanding{理解} of an environment{环境} when the responsibility{责任} for navigation{导航} is transferred{转移} to a device{设备}?",
+      "想象一下，你来到一个陌生的城市，只有三十分钟找到某个地址。过去，访客可能会研究纸质地图、问路，并努力记住几个重要地标。如今，智能手机几乎不费吹灰之力就能为同一个人指路。这种便利引出一个有趣的问题：当导航的责任转移到设备上时，我们对环境的理解会发生什么变化？"],
+    ["Navigation{导航} involves{涉及} two{两种} distinct{不同的} abilities{能力}. The first{第一种} is reaching{到达} a destination{目的地} efficiently{高效地}. The second{第二种} is developing{建立} a mental{头脑中的} picture{图景} of the surrounding{周围的} area{区域}. Someone{某个人} who follows{遵循} instructions{指令} may succeed{成功} at the former{前者} without improving{提高} at the latter{后者}. For example{例子}, a commuter{通勤者} who turns{转弯} whenever{每当} a voice{语音} tells{告诉} them to may pay{给予（pay attention：关注）} little{很少的} attention{注意力} to the relationship{关系} between individual{各个的} streets{街道}.",
+      "导航涉及两种不同的能力。第一种是高效到达目的地，第二种是在头脑中建立周边地区的整体图景。一个按照指令走的人可能做到了前者，却没有提升后者。例如，一位每次听到语音指令就转弯的通勤者，可能很少关注各条街道之间的位置关系。"],
+    ["Researchers{研究人员} studying{研究} digital{数字化的} navigation{导航} have explored{探索} ways{方法} of preserving{保留} this active{主动的} process{过程}. Instead{作为替代（instead of：而不是）} of supplying{提供} precise{精确的} directions{路线指示} at every{每一个} intersection{路口}, an alternative{替代的} system{系统} might{可能} indicate{指示} the general{大致的} location{位置} of a destination{目的地}. Users{使用者} would then{随后} select{选择} a route{路线} themselves{他们自己}, observe{观察} their surroundings{周边环境}, and revise{调整} their decisions{决定} when necessary{必要的}. Such{这种} an approach{方法} makes{使得} reaching{到达} a destination{目的地} slightly{稍微} more demanding{费力的}, yet{然而} it also creates{创造} opportunities{机会} to acquire{获得} spatial{空间的} knowledge{知识}.",
+      "研究数字导航的学者一直在探索保留这种主动认知过程的方法。替代性的系统可以不在每个路口给出精确方向，而只指示目的地的大致位置。用户随后自行选择路线、观察周围环境，并在必要时调整决定。这种方法会让到达目的地稍微费力一些，却也创造了获得空间知识的机会。"],
+    ["The implications{影响} extend{延伸} beyond{超出} navigation{导航}. Technologies{技术} often{经常} eliminate{消除} difficulties{困难} that once{曾经} required{需要} people{人们} to exercise{运用} particular{特定的} skills{技能}. That does not necessarily{必然} mean{意味着} that those skills{技能} should disappear{消失}. A calculator{计算器}, for instance{例子}, is extremely{极其} useful{有用的}, although{尽管} basic{基本的} numerical{数字的} judgment{判断力} remains{仍然} valuable{有价值的}. Similarly{同样地}, the ability{能力} to recognize{识别} familiar{熟悉的} places{地点} and estimate{估计} distances{距离} may become{变得} especially{尤其} important{重要的} when a battery{电池} fails{失效} or a signal{信号} is unavailable{无法获得的}.",
+      "这一问题的影响不限于导航。技术常常消除曾经需要人们运用某种技能才能克服的困难，但并不一定意味着这些技能应该消失。例如，计算器非常有用，基本的数字判断力却仍然很有价值。同样，识别熟悉地点和估算距离的能力，在电池没电或没有信号时可能尤其重要。"],
+    ["Ultimately{归根结底}, the challenge{挑战} is not to reject{拒绝} GPS{全球定位系统}, but to use{使用} it deliberately{有意识地}. On a routine{日常的} journey{行程}, someone{某个人} might{可以} occasionally{偶尔} choose{选择} their own{自己的} route{路线} and identify{辨认} a new{新的} landmark{地标}. In uncertain{不确定的} circumstances{情况}, precise{精确的} guidance{指引} may still{仍然} be preferable{更合适的}. The aim{目标} is to enjoy{享受} technological{技术上的} assistance{帮助} while retaining{保留} the capacity{能力} to understand{理解} the world{世界} independently{独立地}.",
+      "归根结底，真正的挑战不是拒绝 GPS，而是有意识地使用它。在日常出行中，我们有时可以自行选择路线，并辨认一个新地标。在情况不确定时，精确的导航指引仍可能是更合适的选择。目标是在享受技术帮助的同时，保留独立理解世界的能力。"],
   ],
-  [
-    [
-      ["A solar{太阳的} eclipse{日食} begins{开始} when the Moon{月球} moves{移动} between{在……之间} Earth{地球} and the Sun{太阳}. The Moon{月球} casts{投下} a shadow{影子} on part{一部分} of Earth{地球}.", "月球运行到地球和太阳之间时，日食开始。月球的影子落在地球的一部分区域上。"],
-      ["A total{完全的} eclipse{日食} is visible{可见的} only from a narrow{狭窄的} path{地带}. People{人们} outside{在……之外} that path{地带} may see{看到} a partial{部分的} eclipse{日食} instead{作为另一种情况}.", "只有在一条较窄的地带内才能看到日全食。在这条地带之外，人们可能只能看到日偏食。"],
-    ],
-    [
-      ["During a lunar{月球的} eclipse{月食}, Earth{地球} passes{经过} between{在……之间} the Moon{月球} and the Sun{太阳}. Its shadow{影子} falls{落} on the lunar{月球的} surface{表面}.", "月食发生时，地球运行到月球和太阳之间，地球的影子落在月球表面。"],
-      ["In a partial{部分的} eclipse{月食}, only part{一部分} of the Moon{月球} enters{进入} the darkest{最暗的} section{区域} of that shadow{影子}. This can make{使得} a small{一小片的} area{区域} look{看起来} darker{更暗}.", "月偏食期间，只有一部分月面进入地球影子最暗的区域，所以月面上一小片地方看起来会更暗。"],
-    ],
-    [
-      ["Mars{火星} has{有} two{两颗} small{小型的} moons{卫星}. A spacecraft{航天器} called{名为} Hope{希望号} photographed{拍摄了} Deimos{戴莫斯}, the smaller{更小的} of the pair{两个一组}.", "火星有两颗小卫星。一艘名为「希望号」的航天器拍摄了其中较小的一颗，也就是戴莫斯。"],
-      ["Close{近距离的} images{图像} reveal{呈现} features{特征} that are difficult{困难的} to see{看见} from far{远} away{离开}. Those{那些} details{细节} give{提供} researchers{研究人员} clues{线索} about{关于} the moon's{卫星的} origin{来历}.", "近距离图像能够呈现远处难以看清的特征。这些细节为研究人员提供了关于这颗卫星来历的线索。"],
-    ],
+  lighting: [
+    ["For many{许多} decades{数十年}, brighter{更明亮的} streets{街道} have been regarded{被视为} as evidence{证据} of progress{进步}. Artificial{人工的} lighting{照明} allows{使得} businesses{商家} to remain{保持} open{营业的} after sunset{日落}, helps{帮助} pedestrians{行人} recognize{辨认} obstacles{障碍物}, and makes{使得} public{公共的} spaces{空间} accessible{可使用的} for longer{更长的} periods{时段}. Yet{然而} the widespread{广泛的} availability{可获得性} of electricity{电力} has also encouraged{促使} communities{社区} to illuminate{照亮} locations{场所} where light{灯光} serves{发挥} little{很少的} practical{实际的} purpose{用途}. The consequences{后果}, although{尽管} easily{容易地} overlooked{被忽视} by humans{人类}, are significant{显著的} for the natural{自然的} world{世界}.",
+      "几十年来，更明亮的街道一直被视为进步的标志。人工照明让商家能在日落后继续营业，帮助行人辨认障碍，并延长公共空间的可使用时间。然而，电力的普及也让社区倾向于照亮那些灯光几乎没有实际用途的地方。其后果虽然容易被人类忽视，却对自然界产生显著影响。"],
+    ["An example{例子} from a Belgian{比利时的} national{国家的} park{公园} illustrates{说明} a different{不同的} attitude{态度}. Rather than assuming{假定} that every{每一条} road{道路} requires{需要} permanent{持续的} illumination{照明}, local{当地的} authorities{管理部门} have considered{考虑} reducing{减少} unnecessary{不必要的} lighting{照明} along{沿着} selected{选定的} routes{路段}. The proposal{提议} reflects{反映} growing{日益增长的} awareness{认识} that darkness{黑暗} is not simply{仅仅} the absence{缺乏} of a public{公共的} service{服务}. In environments{环境} inhabited{栖息} by nocturnal{夜间活动的} wildlife{野生动物}, it is an essential{必要的} feature{特征} of a healthy{健康的} ecosystem{生态系统}.",
+      "比利时的一座国家公园体现出一种不同的态度。当地管理部门没有假定每条道路都需要持续照明，而是考虑在选定路段减少不必要的灯光。这项提议反映出人们日益意识到，黑暗不只是缺少公共服务。在夜行动物栖息的环境里，它是健康生态系统不可缺少的特征。"],
+    ["Animals{动物} that are active{活跃的} at night{夜晚} have adapted{适应} to particular{特定的} patterns{规律} of light{光线} and darkness{黑暗}. Excessive{过多的} illumination{照明} can interfere{干扰} with activities{活动} such as finding{寻找} food{食物}, attracting{吸引} partners{伴侣}, or moving{移动} through{穿过} an unfamiliar{陌生的} landscape{地形环境}. A road{道路} that appears{显得} harmless{无害的} to a driver{驾驶者} may therefore{因此} represent{构成} a barrier{障碍} to a small{小型的} creature{生物} trying{试图} to travel{移动} between suitable{适宜的} habitats{栖息地}. The cumulative{累积的} effect{影响} of numerous{许多的} individual{单独的} lights{灯} deserves{值得} attention{关注}.",
+      "夜间活跃的动物已适应特定的明暗规律。过度照明可能干扰觅食、吸引伴侣或穿越陌生地形等活动。因此，一条在驾驶者看来毫无危害的路，对试图在适宜栖息地之间移动的小型生物而言，可能构成障碍。众多单个灯具所产生的累积影响值得关注。"],
+    ["However{然而}, turning{使变为（turn off：关闭）} off{关闭；离开} lights{灯} everywhere{到处} would be an equally{同样地} simplistic{过于简单化的} response{应对措施}. Residents{居民} may have legitimate{合理的} concerns{担忧} about visibility{能见度} and personal{个人的} security{安全}. An effective{有效的} policy{政策} must therefore{因此} distinguish{区分} between places{地点} where illumination{照明} is necessary{必要的} and those where it produces{带来} few{很少的} benefits{益处}. Local{当地的} planners{规划者} could consult{征询} residents{居民}, assess{评估} traffic{交通} conditions{状况}, and consider{考虑} options{选择} such as directing{引导} light{灯光} towards{朝向} the ground{地面} rather than the surrounding{周围的} countryside{乡野}.",
+      "然而，到处关闭灯光也是一种同样过于简单化的应对措施。居民可能有关于能见度和人身安全的合理担忧。因此，有效的政策必须区分确实需要照明的地点和照明收益很小的地点。当地规划者可以征询居民意见、评估交通状况，并考虑把光照向地面而不是周围乡野等方案。"],
+    ["The broader{更广泛的} lesson{启示} is that technological{技术上的} progress{进步} does not always{总是} require{需要} more equipment{设备} or greater{更多的} consumption{消耗}. Sometimes{有时}, improvement{改善} comes{来自} from recognizing{认识到} when an existing{已有的} service{服务} is unnecessary{不必要的}. A thoughtful{经过深思的} approach{方法} to lighting{照明} can respect{兼顾} the needs{需求} of people{人们} and wildlife{野生动物} by providing{提供} light{灯光} where and when it serves{发挥} a genuine{真正的} purpose{作用}.",
+      "更广泛的启示是，技术进步并不总是需要更多设备或更大消耗。有时，认识到已有的服务何时不再必要，就能够带来改善。经过深思的照明方案，可以在灯光确实发挥作用的地点和时段提供照明，从而兼顾人类与野生动物的需求。"],
   ],
-  [
-    [
-      ["A sourdough{酸面团的} starter{发酵引子} begins{开始} with flour{面粉} and water{水}. The mixture{混合物} supports{能维持} a small{小型的} community{群落} of yeast{酵母} and bacteria{细菌}.", "酸面团的发酵引子从面粉和水开始。这种混合物可以维持一个由酵母和细菌构成的小群落。"],
-      ["As the microbes{微生物} grow{生长}, they change{改变} the dough{面团}. Gas{气体} helps{帮助} it rise{发起来}, while acids{酸类} contribute{有助于形成} to the loaf's{一条面包的} distinctive{独特的} flavor{风味}.", "微生物在生长过程中改变面团。气体帮助面团膨胀，而酸类则参与形成面包独特的风味。"],
-    ],
-    [
-      ["Fermentation{发酵} changes{改变} the flavor{风味} and texture{质地} of food{食物}. It connects{连接} everyday{日常的} dishes{菜肴} such{例如} as kimchi{韩式泡菜} and sourdough{酸面包}.", "发酵会改变食物的风味和质地。韩式泡菜和酸面包等日常食品，看似不同，却都与发酵有关。"],
-      ["Writer{作家} Sandor{桑多尔} Katz{卡茨} treats{看待} fermentation{发酵} as a practical{实用的} skill{技能}, not just{仅仅} a trend{潮流}. His{他的} experience{经历} shows{表明} how home{家庭} cooks{厨师} can learn{学习} by experimenting{做试验}.", "作家桑多尔·卡茨把发酵视为一门实用技能，而不只是潮流。他的经历说明，在家做饭的人也能边尝试边学习。"],
-    ],
-    [
-      ["Tangzhong{汤种} is a paste{糊状物} made{制成} by heating{加热} flour{面粉} with liquid{液体}. A baker{面包师} adds{加入} it to the remaining{剩下的} dough{面团} ingredients{配料}.", "汤种是加热面粉和液体得到的糊状物。制作面包时，把它加入其余的面团配料中。"],
-      ["The paste{糊状物} helps{帮助} the dough{面团} hold{留住} more{更多} moisture{水分}. The bread{面包} can therefore{因此} stay{保持} soft{松软的} for longer{更久}.", "这种面糊能帮助面团留住更多水分，因此面包可以保持松软更长时间。"],
-    ],
+  labels: [
+    ["Consider{思考} a consumer{消费者} standing{站立} in front{前面（in front of：在……前面）} of a refrigerator{冰箱}, holding{拿着} a container{容器} of food{食物}. The printed{印刷的} date{日期} has apparently{似乎} passed{过去}, yet{然而} the purpose{含义} of that date{日期} is unclear{不明确的}. Is it a warning{警告} about safety{安全}, an estimate{估计} of peak{最佳的} quality{品质}, or merely{仅仅} a reminder{提醒} intended{旨在} for the retailer{零售商}? Faced{面对} with this uncertainty{不确定性}, the consumer{消费者} may decide{决定} to discard{丢弃} the product{商品}. Repeated{重复发生} across{遍及} thousands{数以千计} of households{家庭}, decisions{决定} of this kind{类型} could contribute{促成} to considerable{大量的} waste{浪费}.",
+      "设想一位消费者站在冰箱前，手里拿着一盒食品。印在包装上的日期似乎已经过了，但这个日期的含义并不明确。它是安全警告、最佳品质的估计日期，还是仅仅给零售商看的提醒？面对这种不确定性，消费者可能决定丢掉这份食品。数千个家庭反复做出类似决定，就可能造成大量浪费。"],
+    ["One source{根源} of confusion{困惑} is the variety{多样性} of expressions{措辞} used{使用} to describe{描述} dates{日期}. Different{不同的} phrases{短语} may appear{看起来} interchangeable{可以互换的} to an ordinary{普通的} shopper{购物者}, although{尽管} they convey{传达} different{不同的} information{信息}. A date{日期} intended{旨在} to assist{协助} a store{商店} in managing{管理} its inventory{库存}, for instance{例子}, does not serve{具有} the same{相同的} function{功能} as a label{标签} that communicates{传达} a safety{安全} concern{问题}. Without{缺乏} consistent{一致的} terminology{术语}, consumers{消费者} must interpret{理解} these differences{区别} on their own{自己}.",
+      "困惑的一个根源是描述食品日期的措辞多种多样。不同短语在普通购物者看来可能可以互换，尽管它们其实传达不同的信息。例如，为帮助商店管理库存而设定的日期，与传达安全问题的标签具有不同功能。如果没有统一的术语，消费者就必须自行理解其中的区别。"],
+    ["California{加利福尼亚州} has pursued{推进} a more standardized{标准化的} approach{方案} to food{食品} date{日期} labeling{标签标注}. The idea{思路} is to distinguish{区分} information{信息} about freshness{新鲜程度} from information{信息} about safety{安全性}, rather than presenting{呈现} shoppers{购买者} with several{多个} ambiguous{含义模糊的} expressions{措辞}. Clearer{更清晰的} wording{用语} does not change{改变} the characteristics{特性} of the food{食品} itself{本身}, but it may reduce{减少} the mental{认知的} effort{精力} required{所需的} to interpret{理解} a package{包装}. That matters{很重要} particularly{尤其} when people{人们} are making{做出} rapid{快速的} decisions{决定} amid{在……之中} many{许多} competing{相互竞争的} demands{需求}.",
+      "加利福尼亚州推进了更加标准化的食品日期标注方案。其思路是区分新鲜程度和安全性的信息，而不是给购物者呈现好几个含义模糊的说法。更明确的用语不会改变食品自身的特性，却可能减少理解包装所需的认知精力。当人们在应付许多其他需求的同时必须快速做决定时，这一点尤为重要。"],
+    ["Nevertheless{然而}, a revised{经过修订的} label{标签} cannot{不能} solve{解决} the entire{全部的} problem{问题} of food{食品} waste{浪费}. Purchasing{购买} excessive{过多的} quantities{数量}, forgetting{忘记} products{食品} already{已经} stored{储存} at home{家中}, and failing{未能} to plan{规划} meals{饮食} are also important{重要的} factors{因素}. In addition{此外（in addition）}, the safety{安全性} of food{食品} depends{取决于} on its particular{具体的} type{种类} and the conditions{条件} under{在……下} which it has been handled{处理} and stored{储存}. Labels{标签} therefore{因此} need{需要} to be understood{理解} within{在……范围内} a broader{更广泛的} context{背景}, not treated{对待} as a universal{普遍适用的} solution{解决办法}.",
+      "然而，修订后的标签无法解决食品浪费的全部问题。买得过多、忘记家里已经储存的食品，以及没有规划饮食，也都是重要因素。此外，食品安全取决于具体食品的种类，以及处理和储存它的条件。因此，需要结合更广泛的背景理解标签，而不能把它当成一种万能方案。"],
+    ["This example{例子} offers{提供} a useful{有价值的} lesson{启示} for public{公共的} policy{政策}. Complex{复杂的} social{社会的} problems{问题} do not always{总是} demand{需要} complicated{繁杂的} interventions{干预措施}. By making{使得} everyday{日常的} information{信息} easier{更容易} to understand{理解}, governments{政府} and businesses{企业} can help{帮助} individuals{个人} make{做出} more informed{知情的} choices{选择}. Such{这样的} improvements{改进} are modest{有限的} in isolation{单独来看}, but their influence{影响} can become{变得} substantial{可观的} when millions{数百万} of choices{选择} are made{做出} each day{天}.",
+      "这一例子为公共政策提供了有价值的启示。复杂的社会问题并不总是需要繁杂的干预措施。通过让日常信息更加易于理解，政府和企业可以帮助个人做出信息更充分的选择。单独来看，这些改进可能有限，但当每天有数百万人做出选择时，它们的影响就可能相当可观。"],
   ],
-  [
-    [
-      ["In a laboratory{实验室}, a bumblebee{大黄蜂} faced{面对} a flower{花朵} that was too{过于} high{高的} to reach{够到} directly{直接地}. A small{小的} ball{球} lay{放着} nearby{在附近}.", "在实验室里，一只大黄蜂面对一朵高得无法直接够到的花，附近放着一个小球。"],
-      ["The bee{蜂} rolled{滚动} the ball{球} under{到……下面} the flower{花朵} and used{使用} it as a platform{垫脚的平台}. The behavior{行为} raises{提出} questions{问题} about{关于} how insects{昆虫} solve{解决} unfamiliar{不熟悉的} problems{问题}.", "这只蜂把球滚到花朵下方，把它当成垫脚台。这种行为让人思考，昆虫是如何解决陌生问题的。"],
-    ],
-    [
-      ["A cockatoo{凤头鹦鹉} could see{看见} a cashew{腰果} through{透过} a clear{透明的} box{盒子}, but one{一件} tool{工具} was not enough{足够的} to get{取到} it.", "凤头鹦鹉能透过透明盒看到一颗腰果，但仅用一件工具取不出来。"],
-      ["The bird{鸟} needed{需要} a tool{工具} to open{打开} a barrier{隔挡} and another{另一件} to reach{够到} the nut{坚果}. The test{测试} explored{探究} whether{是否} it could carry{携带} the tools{工具} it needed{需要}.", "这只鸟需要先用一件工具打开隔挡，再用另一件够到坚果。试验探究了它是否会带上所需的工具。"],
-    ],
-    [
-      ["New{新} Caledonian{喀里多尼亚的} crows{乌鸦} can use{使用} sticks{木棍} to obtain{取得} food{食物}. In one{一项} experiment{实验}, the useful{有用的} stick{木棍} was out of reach{够得到的范围}.", "新喀里多尼亚乌鸦能用木棍取得食物。在一项实验中，那根用得上的木棍一开始够不到。"],
-      ["A shorter{较短的} stick{木棍} helped{帮助} a crow{乌鸦} pull{拉} the longer{较长的} one{一根木棍} closer{更近}. The sequence{顺序} shows{展示} that a tool{工具} can solve{解决} an intermediate{中间的} problem{问题}.", "一根较短的木棍帮乌鸦把较长的那根拉近。这个步骤说明，工具可以用来先解决一个中间问题。"],
-    ],
-  ],
-  [
-    [
-      ["Corals{珊瑚} live{生活} with tiny{微小的} algae{藻类} in their tissues{组织}. These partners{伙伴} contribute{有助于形成} to the color{色彩} of many{许多} reef{珊瑚礁的} corals{珊瑚}.", "珊瑚的组织与微小的藻类共生。这些伙伴参与形成了许多造礁珊瑚的色彩。"],
-      ["When water{水} becomes{变得} too{过于} warm{温暖的}, stressed{受到胁迫的} corals{珊瑚} may expel{排出} the algae{藻类}. The coral{珊瑚} then{随后} looks{看起来} pale{苍白的}, a change{变化} known{被称为} as bleaching{白化}.", "水温过高时，受到胁迫的珊瑚可能会排出藻类。珊瑚随后看起来发白，这种变化被称为白化。"],
-    ],
-    [
-      ["Oysters{牡蛎} do{助动词，用于否定} not have{拥有} ears{耳朵}, but their larvae{幼体} can respond{作出反应} to vibrations{振动} in the water{水}. The sound{声音} of a reef{礁石} may offer{提供} a clue{线索}.", "牡蛎没有耳朵，但它们的幼体能对水中振动做出反应。礁石区域的声音可能为它们提供线索。"],
-      ["In a test{试验}, more{更多} larvae{幼体} settled{附着} near{靠近} a reef{礁石的} recording{录音} than near{靠近} a recording{录音} from farther{更远} away{离开}. Sound{声音} may therefore{因此} help{帮助} them find{找到} suitable{合适的} habitat{栖息地}.", "在一项试验中，比起较远处的录音，有更多幼体选择在礁区录音附近附着。因此，声音可能有助于它们找到合适的栖息地。"],
-    ],
-    [
-      ["A healthy{健康的} reef{珊瑚礁} is not silent{安静的}. The animals{动物} that live{生活} there{那里} produce{发出} sounds{声音} that can travel{传播} through{穿过} the water{水}.", "健康的珊瑚礁并不是寂静的。生活在那里的动物发出的声音能够在水中传播。"],
-      ["A restoration{修复} project{项目} near{靠近} Jamaica{牙买加} plays{播放} recordings{录音} of a healthy{健康的} reef{珊瑚礁}. The speakers{扬声器} let{让} researchers{研究人员} test{验证} whether{是否} sound{声音} can support{促进} recovery{恢复}.", "牙买加附近的一项修复工程播放健康珊瑚礁的录音。借助扬声器，研究人员可以测试声音能否帮助珊瑚礁恢复。"],
-    ],
-  ],
-  [
-    [
-      ["Monarch{帝王蝶的} butterflies{蝴蝶} travel{行进} long{很长的} distances{距离} to spend{度过} winter{冬季} in central{中部的} Mexico{墨西哥}. Finding{找到} their stopping{停留的} points{地点} is harder{更困难的} than mapping{绘制出} the destination{目的地}.", "帝王蝶长途跋涉，到墨西哥中部过冬。与在地图上标出目的地相比，找出沿途停留点更困难。"],
-      ["Tiny{微小的} trackers{追踪器} help{帮助} scientists{科学家} follow{追踪} individual{单个的} butterflies{蝴蝶}. The data{数据} can reveal{揭示} which places{地方} matter{重要} during the journey{旅程}.", "微型追踪器帮助科学家追踪单只蝴蝶。这些数据可以揭示其迁徙途中哪些地点至关重要。"],
-    ],
-    [
-      ["Beijing{北京} swifts{雨燕} spend{度过} part{一部分} of the year{一年} in China{中国} and winter{过冬} in southern{南部的} Africa{非洲}. Their route{路线} crosses{横跨} a remarkable{非同寻常的} distance{距离}.", "北京雨燕一年中有一段时间生活在中国，到非洲南部过冬。它们的迁徙路线横跨很长的距离。"],
-      ["Tracking{追踪} makes{使得} the journey{旅程} visible{可见的} to researchers{研究人员}. It can show{显示} how a small{小型的} bird{鸟} moves{迁移} between{在……之间} distant{遥远的} regions{区域}.", "追踪让研究人员能够观察这段旅程。它可以展示一只小鸟是如何往返于遥远地区的。"],
-    ],
-    [
-      ["An Arctic{北极的} tern{燕鸥} can travel{迁徙} from northern{北部的} breeding{繁殖的} grounds{场所} to Antarctic{南极的} waters{水域}. The round{往返的} trip{旅程} covers{行经} a vast{广阔的} distance{距离}.", "北极燕鸥能从北方繁殖地飞到南极水域，这段往返旅程跨越极远的距离。"],
-      ["Researchers{研究人员} attached{系上} a small{小型的} tracker{追踪器} to a bird's{鸟的} leg{腿}. Its route{路线} showed{显示} that the journey{旅程} need{需要} not follow{沿着} a straight{笔直的} line{路线}.", "研究人员把一个小型追踪器系在鸟腿上。记录的路线表明，这段旅程不一定沿直线飞行。"],
-    ],
-  ],
-  [
-    [
-      ["A library{借用中心} of things{物品} lends{借出} equipment{设备} instead{作为替代} of books{书籍}. A carpet{地毯的} cleaner{清洁机}, for example{例子}, may be useful{有用的} only a few{少数的} times{次} a year{一年}.", "物品借用中心出借的是设备，而不是书。以地毯清洁机为例，一年里可能只会用到几次。"],
-      ["Borrowing{借用} can reduce{减少} the cost{费用} of occasional{偶尔的} jobs{活儿}. It also gives{提供} several{多个} households{家庭} access{使用机会} to the same{同一的} piece{一件} of equipment{设备}.", "借用可以降低偶尔干一次活的费用，也让多个家庭有机会使用同一件设备。"],
-    ],
-    [
-      ["At a repair{维修} café{咖啡馆}, visitors{来访者} bring{带来} damaged{损坏的} household{家用的} items{物品}. Volunteers{志愿者} examine{检查} them and try{尝试} to fix{修理} them.", "在维修咖啡馆，来访者会带来坏掉的家用物品。志愿者检查这些物品，尝试把它们修好。"],
-      ["The repair{维修} can keep{留住；使保持} a useful{有用的} item{物品} out of the waste{垃圾的} stream{流向}. Visitors{来访者} may also learn{学会} a skill{技能} that helps{有帮助} next{下次的} time{时候}.", "修理可以避免还有用的物品变成垃圾。来访者还有可能学到下次用得上的技能。"],
-    ],
-    [
-      ["A group{小组} of friends{朋友} in Portland{波特兰} shares{共用} tools{工具} and kitchen{厨房的} equipment{设备}. Members{成员} can lend{借出} items{物品} that would{会} otherwise{否则} sit{闲置} unused{未使用的}.", "波特兰的一群朋友共用工具和厨具。成员可以把原本会闲置的物品借出去。"],
-      ["A simple{简单的} record{记录} of who{谁} has{持有} each item{物品} helps{有助于} the group{小组} stay{保持} organized{井井有条的}. The group{小组} can share{共享} more{更多} without{无须} buying{购买} more{更多}.", "简单记录每件物品在谁那里，有助于让共享井井有条。大家不必多买，也能共用更多物品。"],
-    ],
-  ],
-];
+};
 
 function passageTokens(text) {
   const pattern = /(\p{Script=Latin}+(?:['’-]\p{Script=Latin}+)*)(?:\{([^}]+)\})?/gu;
