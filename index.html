@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>每日英语 · Daily English</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="words.js"></script>
+  <script defer src="readings.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Zm10 10-10 5-10-5m20 5-10 5-10-5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14m0-14C9 4 6 4 3 5v14c3-1 6-1 9 2m0-14c3-3 6-3 9-2v14c-3-1-6-1-9 2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4m4-4H7a4 4 0 0 0-4 4m5 10-4-4 4-4m-4 4h13a4 4 0 0 0 4-4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8m-2-8H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">跳至学习内容</a>
+  <aside class="sidebar">
+    <a class="brand" href="#today">
+      <img src="assets/mark.svg" width="38" height="38" alt="">
+      <span>每日英语<small>DAILY ENGLISH</small></span>
+    </a>
+    <nav aria-label="学习导航" class="nav">
+      <a href="#today" aria-current="location"><svg class="icon"><use href="#i-sun"></use></svg><span>今日学习</span></a>
+      <a href="#vocabulary"><svg class="icon"><use href="#i-layers"></use></svg><span>单词记忆</span></a>
+      <a href="#reading"><svg class="icon"><use href="#i-book"></use></svg><span>外刊阅读</span></a>
+    </nav>
+    <div class="sidebar-note"><svg class="icon"><use href="#i-lock"></use></svg><span id="storage-label">进度保存在此浏览器</span></div>
+  </aside>
+
+  <main id="main" class="workspace">
+    <section class="overview" id="today" aria-labelledby="page-title">
+      <div class="intro">
+        <div class="date-line"><span class="edition" id="edition"></span><time id="day-date"></time></div>
+        <h1 id="page-title">今日英语</h1>
+        <p>每天 50 个单词，3 篇外刊。</p>
+      </div>
+      <div class="daily-progress" aria-label="每日学习进度">
+        <div class="progress-heading"><h2>学习进度</h2><span id="progress-percent">0%</span></div>
+        <progress id="daily-meter" value="0" max="53" aria-label="已完成的今日项目"></progress>
+        <div class="day-strip" id="day-strip" aria-label="学习日期"></div>
+      </div>
+    </section>
+
+    <section class="section" id="vocabulary" aria-labelledby="words-title">
+      <header class="section-header">
+        <div class="section-title">
+          <span class="section-icon vocabulary-icon"><svg class="icon"><use href="#i-layers"></use></svg></span>
+          <div><h2 id="words-title">单词记忆</h2><p id="word-theme"></p></div>
+        </div>
+        <span class="section-count" id="word-count">0 / 50 已记住</span>
+      </header>
+
+      <div class="flashcard">
+        <div class="flashcard-top">
+          <div class="card-meta"><span id="card-position"></span><span class="card-label" id="card-label"></span></div>
+          <button type="button" class="icon-button sound" id="speak" aria-label="播放发音" title="播放发音"><svg class="icon"><use href="#i-volume"></use></svg></button>
+        </div>
+        <div class="flashcard-body" aria-live="polite">
+          <p class="english-word" id="card-word" lang="en"></p>
+          <button type="button" class="reveal-button" id="flip" aria-expanded="false" aria-controls="card-meaning">显示释义</button>
+          <p id="card-meaning" class="meaning" hidden></p>
+        </div>
+        <div class="flashcard-footer">
+          <button type="button" class="icon-button previous" id="previous" aria-label="上一个单词" title="上一个单词"><svg class="icon"><use href="#i-left"></use></svg></button>
+          <div class="flashcard-actions">
+            <button type="button" class="button secondary" id="again"><svg class="icon"><use href="#i-repeat"></use></svg>再学一次</button>
+            <button type="button" class="button primary" id="known"><svg class="icon"><use href="#i-check"></use></svg>记住了</button>
+          </div>
+          <button type="button" class="icon-button next" id="next" aria-label="下一个单词" title="下一个单词"><svg class="icon"><use href="#i-right"></use></svg></button>
+        </div>
+      </div>
+
+      <details class="wordlist" id="wordlist">
+        <summary><span>全部单词 <span class="subtle" id="list-count">50</span></span><svg class="icon"><use href="#i-down"></use></svg></summary>
+        <ol class="words" id="word-items"></ol>
+      </details>
+    </section>
+
+    <section class="section reading" id="reading" aria-labelledby="reading-title">
+      <header class="section-header">
+        <div class="section-title">
+          <span class="section-icon reading-icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+          <div><h2 id="reading-title">外刊阅读</h2><p id="reading-theme"></p></div>
+        </div>
+        <span class="section-count" id="reading-count">0 / 3 已读</span>
+      </header>
+      <div class="article-grid" id="articles"></div>
+    </section>
+    <footer class="footer"><span>每日英语</span><span>DAILY ENGLISH</span></footer>
+    <p class="sr-only" id="announcement" role="status"></p>
+    <noscript>此页面需要启用 JavaScript 才能显示每日学习内容。</noscript>
+  </main>
+
+  <template id="article-template">
+    <article class="article">
+      <div class="article-top"><span class="article-number"></span><span class="article-source"></span></div>
+      <h3 lang="en"></h3>
+      <p class="article-summary"></p>
+      <details class="article-question">
+        <summary>阅读理解<svg class="icon"><use href="#i-down"></use></svg></summary>
+        <p class="question" lang="en"></p>
+        <details class="article-answer"><summary>查看答案</summary><p lang="en"></p></details>
+      </details>
+      <div class="article-actions">
+        <a target="_blank" rel="noopener noreferrer" class="article-link">阅读原文<svg class="icon"><use href="#i-external"></use></svg></a>
+        <button type="button" class="read-toggle" aria-pressed="false"><svg class="icon"><use href="#i-check"></use></svg><span>标为已读</span></button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
